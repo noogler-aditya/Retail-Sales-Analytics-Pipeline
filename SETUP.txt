@@ -1,0 +1,68 @@
+Retail Sales Analytics Pipeline Setup Instructions
+==========================================
+
+1. Prerequisites
+---------------
+- Python installed
+- PostgreSQL installed
+- PySpark environment set up
+
+2. Environment Setup
+-------------------
+a) Install Dependencies:
+   ```
+   pip install -r requirement.txt
+   ```
+
+b) PostgreSQL Database Configuration:
+   Create a .env file in the root directory with these credentials:
+   ```
+   DB_HOST=localhost
+   DB_PORT=5432
+   DB_NAME=your_database_name
+   DB_USER=postgres
+   DB_PASS=password
+   ```
+
+3. Pipeline Execution Order
+-------------------------
+a) Run PySpark ETL:
+   ```
+   python -m processing.spark_etl
+   ```
+   This will:
+   - Read data from data/indian_retail_tier2_tier3.csv
+   - Process and aggregate sales data
+   - Save results to data/processed_sales in Parquet format
+
+b) Load Data to Database:
+   ```
+   python -m db.load_to_db
+   ```
+   This loads the processed data into PostgreSQL
+
+c) Start FastAPI Backend:
+   ```
+   uvicorn api.main:app --reload
+   ```
+   The API will be available at http://localhost:8000
+
+d) Launch Streamlit Dashboard:
+   ```
+   streamlit run dashboard/app.py
+   ```
+   Access the dashboard at http://localhost:8501
+
+4. Optional: Data Accuracy Verification
+------------------------------------
+- Open accuracy.ipynb in Jupyter Notebook/Lab
+- Run all cells to compare raw data calculations with processed results
+
+5. Project Components
+-------------------
+- FastAPI backend for serving processed data
+- Streamlit dashboard for sales insights visualization
+- PySpark ETL pipeline for data processing
+- PostgreSQL database for storing processed data
+
+Note: Ensure all services (PostgreSQL, API, Dashboard) are running simultaneously when using the dashboard. Follow the execution order for proper data flow through the pipeline.
